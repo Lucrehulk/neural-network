@@ -179,7 +179,7 @@ impl Network {
         // (Σ_n delta_n * w_nj) * sigmoid(Z_j) * (1 - sigmoid(Z_j)),
         // where each n indexes a neuron in the next layer, and j is the target neuron.
 
-        // Iterate over each next layer from the end.
+        // Iterate over each next layer from the output layer.
         for l in (0..num_layers - 1).rev() {
             // The next layer that is fed into.
             let next = &self.layers[l + 1];
