@@ -159,13 +159,14 @@ impl Network {
         // but for the non-output layer, C cannot directly depend on Z_j. The fix is
         // to apply the chain rule so that we not have to directly compute this derivative:
 
-        // ∂C / ∂Z_j =  ∂C/∂{output_j} * ∂{output_j}/∂Z_j. 
+        // ∂C / ∂Z_j = ∂C/∂{output_j} * ∂{output_j}/∂Z_j. 
         // By definition, the output at neuron j, output_j = sigmoid(Z_j),
         // so ∂{output_j}/∂Z_j = sigmoid'(Z_j) = sigmoid(Z_j) * (1 - sigmoid(Z_j)).
 
         // We need to find ∂C/∂{output_j}. To do this, we can use the chain rule again,
         // and apply it to how the output for a neuron affects all other paths in the next
-        // layer that use it: 
+        // layer that use it, because derivatives exhibit linearity the derivative can be applied
+        // to each individual term of the sigma sum: 
         // ∂C/∂{output_j} = Σ_n ∂C/∂Z_n * ∂Z_n/∂{output_j}, where Z_n is some arbitrary
         // weighted sum term in the next layer. By definition, ∂C/∂Z_n is the delta for 
         // a given neuron n, which is in the next layer. so it is just delta_n:
