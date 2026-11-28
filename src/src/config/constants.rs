@@ -2,7 +2,7 @@
 pub const INPUTS: usize = 53;
 pub const INPUT_SCALARS: [f32; INPUTS] = [1.0; 53];
 pub const OUTPUTS: usize = 2;
-pub const LAYERS: usize = 3;
+pub const HIDDEN_LAYERS: usize = 3;
 pub const NEURONS_PER_HIDDEN_LAYER: usize = 64;
 pub const NUDGE: f32 = 0.05;
 
