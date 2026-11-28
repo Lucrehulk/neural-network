@@ -25,7 +25,7 @@ fn build_layers_inputs_and_outputs() -> Vec<[usize; 2]> {
     // First build a vector of neuron counts per layer:
     // [INPUTS, ...HIDDEN_LAYERS, OUTPUTS]
     let mut neurons_per_layer = vec![INPUTS];
-    neurons_per_layer.extend(std::iter::repeat(NEURONS_PER_HIDDEN_LAYER).take(LAYERS));
+    neurons_per_layer.extend(std::iter::repeat(NEURONS_PER_HIDDEN_LAYER).take(HIDDEN_LAYERS));
     neurons_per_layer.push(OUTPUTS);
     
     // Iterate over the neurons count vector in two windows, 
